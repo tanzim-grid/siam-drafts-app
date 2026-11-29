@@ -10,6 +10,7 @@ assert.ok(fav.includes('prefers-color-scheme: dark'));
 assert.ok(fs.existsSync('favicon.png'));assert.ok(html.includes('Unlock'));
 assert.ok(!/signUp|signInWithPassword|type="email"|publishableKey|sb_secret_[A-Za-z0-9_-]{12,}/.test(html));
 assert.ok(!/const ROWS\s*=\s*\[/.test(html));assert.ok(html.includes('type="text/plain" id="masum-private-ui"'));
+assert.ok(html.includes('id="hg-day-tabs-css"') && html.includes('.hg-day-tabs') && html.includes('HgDayTabs') && html.includes('listDays'));
 const code=scripts.find(s=>s[2].includes('window.BoardSync ='))[2],local=new Map(),session=new Map(),server=new Map();let revoked=false;
 function runtime(failure){
  const button={disabled:false},form={elements:{password:{value:'',type:'password'}},querySelector:()=>button},message={textContent:''},reveal={setAttribute(){}};
@@ -24,6 +25,7 @@ function runtime(failure){
   if(route==='login'){if(body.password==='fixture-test-not-real'){revoked=false;data={token:'a'.repeat(64),expires_at:new Date(Date.now()+43200000).toISOString()};}else{status=401;data={error:'Invalid password'};}}
   else if(!authorized){status=401;data={error:'Password required'};}
   else if(route==='batch')data={DATE:'2026-11-08',ROWS:Array.from({length:5},()=>({}))};
+  else if(route==='days')data={days:['2026-11-06','2026-11-07','2026-11-08']};
   else if(route==='state')data=[...server.values()].map(x=>structuredClone(x));
   else if(route==='event'){const k=JSON.stringify([body.day,body.kind,body.item]);const r=server.get(k)||{day:body.day,kind:body.kind,item:body.item,value:{}};for(const[f,v]of Object.entries(body.patch))if(v===null)delete r.value[f];else r.value[f]=v;server.set(k,r);data={ok:true};}
   else if(route==='logout'){revoked=true;data={ok:true};}
@@ -37,6 +39,7 @@ function runtime(failure){
  for(const [failure,expected] of [[429,/Too many/],[503,/temporarily unavailable/],['network',/Cannot reach/]]){const r=runtime(failure);r.form.elements.password.value='fixture';await r.form.onsubmit({preventDefault(){},currentTarget:r.form});assert.match(r.message.textContent,expected);assert.doesNotMatch(r.message.textContent,/Password did not match/);}
  let a=runtime();a.reveal.onclick();assert.equal(a.form.elements.password.type,'text');a.reveal.onclick();assert.equal(a.form.elements.password.type,'password');a.form.elements.password.value='wrong-fixture';await a.form.onsubmit({preventDefault(){},currentTarget:a.form});assert.match(a.message.textContent,/Password did not match/);assert.equal(session.size,0);assert.equal(a.form.elements.password.value,'');
  a.form.elements.password.value='fixture-test-not-real';await a.form.onsubmit({preventDefault(){},currentTarget:a.form});await a.sync.ready;await a.sync.init('2026-11-08');
+ assert.deepEqual(await a.sync.listDays(),['2026-11-06','2026-11-07','2026-11-08']);
  a.sync.storage.setItem('board-feedback-2026-11-08',JSON.stringify({'1-D':{copied:true},'2-V1':{needsWork:true}}));
  a.sync.storage.setItem('board-history-2026-11-08',JSON.stringify({'1':{u:[{label:'copy',snap:{}}],r:[]}}));
  assert.equal(local.get('siam-shared-session-v1'),'a'.repeat(64));

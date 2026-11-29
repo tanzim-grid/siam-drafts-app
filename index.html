@@ -5,7 +5,79 @@
 <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <style>html,body{margin:0;background:#f7f7f8;color:#202124;font-family:system-ui,-apple-system,sans-serif}</style>
-<style id="hg-quote-css">.hg-card-footer .hg-quote-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;cursor:pointer}.hg-quote-box{width:14px;height:14px;box-sizing:border-box;border-radius:4px;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:10px;line-height:1;font-weight:800;opacity:.85}#root .hg-quote-toggle.hg-quote-toggle[aria-checked=true]{color:#1D9BF0!important;border-color:rgba(29,155,240,.55)!important;background-color:rgba(29,155,240,.14)!important;box-shadow:0 0 0 1px rgba(29,155,240,.25),0 0 14px rgba(29,155,240,.25)!important}#root .hg-quote-toggle.hg-quote-toggle[aria-checked=true] .hg-quote-box{background:#1D9BF0;border-color:#1D9BF0;color:#fff;opacity:1}.hg-card-footer .hg-quote-toggle ~ .hg-post-link{white-space:nowrap}@media (max-width:480px){.hg-card-footer:has(.hg-quote-toggle){gap:6px!important}.hg-card-footer:has(.hg-quote-toggle) > *{padding-left:10px!important;padding-right:10px!important;column-gap:5px!important}}</style></head><body><div id="root"></div>
+<style id="hg-quote-css">.hg-card-footer .hg-quote-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;cursor:pointer}.hg-quote-box{width:14px;height:14px;box-sizing:border-box;border-radius:4px;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:10px;line-height:1;font-weight:800;opacity:.85}#root .hg-quote-toggle.hg-quote-toggle[aria-checked=true]{color:#1D9BF0!important;border-color:rgba(29,155,240,.55)!important;background-color:rgba(29,155,240,.14)!important;box-shadow:0 0 0 1px rgba(29,155,240,.25),0 0 14px rgba(29,155,240,.25)!important}#root .hg-quote-toggle.hg-quote-toggle[aria-checked=true] .hg-quote-box{background:#1D9BF0;border-color:#1D9BF0;color:#fff;opacity:1}.hg-card-footer .hg-quote-toggle ~ .hg-post-link{white-space:nowrap}@media (max-width:480px){.hg-card-footer:has(.hg-quote-toggle){gap:6px!important}.hg-card-footer:has(.hg-quote-toggle) > *{padding-left:10px!important;padding-right:10px!important;column-gap:5px!important}}</style><style id="hg-day-tabs-css">/* 3-day board tabs. Lives inside .hg-app so it inherits theme tokens. */
+.hg-day-tabs{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex-wrap:nowrap;
+  max-width:100%;
+  width:max-content;
+  box-sizing:border-box;
+  margin:0 0 18px;
+  padding:4px;
+  border-radius:14px;
+  background:var(--g-glass, rgba(255,255,255,.075));
+  border:1px solid var(--g-edge-soft, rgba(255,255,255,.11));
+  box-shadow:inset 0 1px var(--g-edge, rgba(255,255,255,.14));
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.hg-day-tabs::-webkit-scrollbar{display:none}
+.hg-day-tab{
+  appearance:none;
+  -webkit-appearance:none;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:32px;
+  padding:0 13px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:var(--g-label2, var(--label2, #8e98aa));
+  font:600 13px/1.2 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  cursor:pointer;
+  flex:0 0 auto;
+}
+.hg-day-tab:hover{
+  color:var(--g-label, var(--label, #f0f2f6));
+  background:var(--g-glass-h, rgba(255,255,255,.11));
+}
+.hg-day-tab:focus-visible{
+  outline:2px solid var(--focus, #22D3EE);
+  outline-offset:2px;
+}
+.hg-day-tab[aria-current="page"]{
+  color:var(--g-label, var(--label, #f0f2f6));
+  background:var(--g-chip, rgba(255,255,255,.1));
+  box-shadow:inset 0 0 0 1px var(--g-edge-soft, rgba(255,255,255,.11));
+}
+.hg-app.hg-light .hg-day-tabs,
+.hg-app.hg-metal .hg-day-tabs{
+  background:color-mix(in srgb, #fff 70%, transparent);
+  border-color:var(--line, #e3e4e7);
+  box-shadow:0 1px 2px #2021240a;
+}
+.hg-app.hg-light .hg-day-tab,
+.hg-app.hg-metal .hg-day-tab{color:var(--muted, #5d6878)}
+.hg-app.hg-light .hg-day-tab:hover,
+.hg-app.hg-metal .hg-day-tab:hover{color:var(--ink, #0f141b);background:#0000000a}
+.hg-app.hg-light .hg-day-tab[aria-current="page"],
+.hg-app.hg-metal .hg-day-tab[aria-current="page"]{
+  color:var(--ink, #0f141b);
+  background:#fff;
+  box-shadow:0 1px 3px #0f172a14, inset 0 0 0 1px var(--line, #e3e4e7);
+}
+@media(max-width:430px){
+  .hg-day-tabs{margin-bottom:14px;padding:3px;border-radius:12px}
+  .hg-day-tab{min-height:30px;padding:0 11px;font-size:12.5px}
+}
+</style></head><body><div id="root"></div>
 <!-- Board template: the bot swaps only the DAILY DATA constants (DATE, DATE_LABEL, ROWS, RATINGS, TRENDING, CONTEXT). Feedback saves in this browser; add your own database sync if you want it across devices. -->
 
 <script>/* Siam drafts: additive authenticated storage adapter. No privileged key. */
@@ -249,7 +321,24 @@ window.BoardSync = (() => {
       return parse(storage.getItem(key), {});
     }
   }
-  return {ready,init,storage,flush,status,loadBatch,readFeedback};
+  const dayOK = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  function dhakaToday(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka'}).format(new Date()); }
+  async function listDays() {
+    try {
+      const data = await request('/days');
+      if (Array.isArray(data?.days)) return data.days.filter(dayOK).sort();
+    } catch (_) {}
+    const today = dhakaToday();
+    const probes = [];
+    const start = new Date(today + 'T12:00:00+06:00');
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start.getTime() - i * 86400000);
+      const iso = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka'}).format(d);
+      probes.push(loadBatch(iso).then(() => iso).catch(() => null));
+    }
+    return (await Promise.all(probes)).filter(Boolean).sort();
+  }
+  return {ready,init,storage,flush,status,loadBatch,readFeedback,listDays};
 })();
 </script>
 <script type="text/plain" id="masum-private-ui">
@@ -1694,10 +1783,87 @@ BoardSync.ready.then(() => BoardSync.init(DATE)).then(() => {
   collapse();
 })();
 </script><script>
+/* Shared 3-day tab bar for the draft boards. No secrets. */
+(function (root) {
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+  function dhakaToday() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
+  }
+  function isDay(value) { return typeof value === 'string' && DAY_RE.test(value); }
+  function uniqueSorted(days) {
+    return Array.from(new Set((days || []).filter(isDay))).sort();
+  }
+  function pick(availableDays, today, limit) {
+    var cap = limit == null ? 3 : limit;
+    var now = today || dhakaToday();
+    return uniqueSorted(availableDays).filter(function (d) { return d <= now; }).slice(-cap);
+  }
+  function label(iso, today) {
+    if (!isDay(iso)) return '';
+    var now = today || dhakaToday();
+    if (iso === now) return 'Today';
+    var parts = iso.split('-').map(Number);
+    return parts[2] + ' ' + MONTHS[parts[1] - 1];
+  }
+  function hrefFromMap(map, iso, todayHref) {
+    if (todayHref && iso === dhakaToday()) return todayHref;
+    if (map && map[iso]) return map[iso];
+    return '?date=' + encodeURIComponent(iso);
+  }
+  function buildNav(tabs, activeDate, hrefFor, today) {
+    var nav = document.createElement('nav');
+    nav.className = 'hg-day-tabs';
+    nav.setAttribute('aria-label', 'Board dates');
+    tabs.forEach(function (d) {
+      var a = document.createElement('a');
+      a.className = 'hg-day-tab';
+      a.href = hrefFor(d);
+      a.textContent = label(d, today);
+      if (d === activeDate) a.setAttribute('aria-current', 'page');
+      nav.appendChild(a);
+    });
+    return nav;
+  }
+  function mount(opts) {
+    opts = opts || {};
+    var today = opts.today || dhakaToday();
+    var tabs = pick(opts.dates || [], today, opts.limit);
+    if (!tabs.length) return null;
+    var activeDate = isDay(opts.activeDate) ? opts.activeDate : tabs[tabs.length - 1];
+    var hrefFor = typeof opts.hrefFor === 'function'
+      ? opts.hrefFor
+      : function (iso) { return hrefFromMap(opts.hrefs, iso, opts.todayHref); };
+    var selector = opts.rootSelector || '.hg-app';
+    var inserted;
+    function place() {
+      var root = document.querySelector(selector);
+      if (!root) return false;
+      var existing = root.querySelector(':scope > .hg-day-tabs');
+      if (existing) existing.remove();
+      inserted = buildNav(tabs, activeDate, hrefFor, today);
+      root.insertBefore(inserted, root.firstChild);
+      return true;
+    }
+    if (place()) return inserted;
+    var obs = new MutationObserver(function () {
+      if (place()) obs.disconnect();
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(function () { try { obs.disconnect(); } catch (_) {} }, 15000);
+    return inserted;
+  }
+  root.HgDayTabs = { dhakaToday: dhakaToday, isDay: isDay, pick: pick, label: label, mount: mount };
+})(typeof window !== 'undefined' ? window : globalThis);
+
 BoardSync.ready.then(async()=>{
  const date=new URL(location.href).searchParams.get('date');
  if(date&&!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error('Invalid date');
  window.MASUM_BATCH=await BoardSync.loadBatch(date);
  const code=document.createElement('script');code.textContent=document.getElementById('masum-private-ui').textContent;document.body.appendChild(code);
+ const days=await BoardSync.listDays().catch(()=>[window.MASUM_BATCH.DATE]);
+ const hrefFor=d=>{const u=new URL(location.href);u.searchParams.set('date',d);return u.pathname+u.search;};
+ HgDayTabs.mount({dates:days,activeDate:window.MASUM_BATCH.DATE,hrefFor});
 }).catch(()=>{document.getElementById('root').textContent='Unable to load private batch. Reload to retry.';});
 </script></body></html>
