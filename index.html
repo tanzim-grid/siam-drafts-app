@@ -364,7 +364,7 @@ const markN = (base, id, f, v) => {
   const e = { ...n[id] || { note: "" } };
   if (v) e[f] = true;
   else delete e[f];
-  if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !e.quote && !hasEdit(e)) delete n[id];
+  if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !hasEdit(e)) delete n[id];
   else n[id] = e;
   return n;
 };
@@ -765,6 +765,68 @@ const GLASS_CSS = `/* Hugeicons premium liquid-glass skin for the Masumparvej_ b
 `;
 // Background picker: one button (top right). Hover, focus or tap opens the swatches;
 // a short close delay plus an invisible bridge keeps it open while the pointer travels.
+const PLAN_CSS = `/* For later monthly calendar + drag (ported from Hugeicons pack; tokens mapped to --g-*). */
+.hg-app,.hg-forlater{--label:var(--g-label);--label2:var(--g-label2);--label3:var(--g-label3);--chip:var(--g-chip);--edge-soft:var(--g-edge-soft);--blue:var(--g-blue);--focus:var(--g-focus)}
+.hg-app .hg-card{position:relative}
+.hg-slot{position:relative}
+.hg-grip{position:absolute;top:2px;left:50%;transform:translateX(-50%);z-index:3;width:64px;height:20px;padding:0;margin:0;border:0;border-radius:10px;background:transparent;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center}
+.hg-grip:active{cursor:grabbing}
+.hg-grip-bar{width:32px;height:4px;border-radius:2px;background:var(--g-label3,var(--label3,#8e98aa));opacity:.5;transition:opacity .15s ease,width .15s ease}
+.hg-grip:hover .hg-grip-bar,.hg-grip:focus-visible .hg-grip-bar{opacity:.85;width:40px}
+.hg-grip:focus-visible{outline:2px solid var(--g-focus,var(--focus,#7d97fe));outline-offset:1px}
+body.hg-dragging,body.hg-dragging *{cursor:grabbing!important;-webkit-user-select:none!important;user-select:none!important}
+.hg-app>.floating-draft{position:fixed;top:0;left:0;z-index:99999;pointer-events:none;transform-origin:0 0;will-change:transform;margin:0}
+.floating-draft *{pointer-events:none!important}
+.floating-draft>.hg-card{box-sizing:border-box;width:100%;margin:0;filter:drop-shadow(0 12px 14px rgba(0,0,0,.2))}
+.hg-card-grid>.drop-placeholder{opacity:.13!important;outline:2px dashed var(--g-label3,#8e98aa);outline-offset:-3px}
+.hg-slot.drop-blocked{isolation:isolate;border-radius:16px;outline:2px solid #db394f;outline-offset:3px;cursor:no-drop}
+.hg-slot.drop-blocked::after{content:"";position:absolute;inset:0;z-index:40;pointer-events:none;border-radius:inherit;background:rgba(224,38,66,.18)}
+.floating-draft.over-blocked-slot::after{content:"Can't drop here";position:absolute;bottom:12px;left:50%;transform:translateX(-50%);border-radius:999px;padding:5px 12px;background:#9f1730;color:#fff;white-space:nowrap;font:600 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none}
+#root .hg-forlater.drop-target{outline:3px solid var(--g-blue,#529af1);outline-offset:2px}
+#root .hg-forlater-list:not([hidden]){display:block}
+.saved-card-toggle{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;width:100%;min-width:0;padding:0;margin:0;background:none;border:0;border-radius:8px;text-align:left;color:var(--g-label,var(--label));font:inherit;cursor:pointer}
+.saved-card-toggle:focus-visible{outline:2px solid var(--g-focus,#7d97fe);outline-offset:2px}
+.saved-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:650;color:var(--g-label,var(--label))}
+.saved-disclosure{font-size:12px;font-weight:600;color:var(--g-label2,var(--label2))}
+.saved-preview{grid-column:1/-1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px;line-height:1.45;color:var(--g-label,var(--label))}
+.hg-forlater-item[data-expanded=true] .saved-preview{display:none}
+.saved-details{display:flex;flex-direction:column;gap:8px;min-width:0}
+.saved-details[hidden]{display:none!important}
+.saved-grip{position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);width:48px;height:26px;padding:0;margin:0;touch-action:none;cursor:grab;border:0;border-radius:8px;background:transparent}
+.saved-grip::before{content:"";position:absolute;left:12px;right:12px;top:10px;height:4px;border-radius:2px;background:var(--g-label3,#8e98aa);opacity:.55}
+.saved-grip:hover::before{opacity:.9}
+.saved-grip:focus-visible{outline:2px solid var(--g-focus,#7d97fe);outline-offset:-2px}
+#root .hg-forlater-item[data-sg]{box-sizing:border-box;position:relative;margin:0;min-width:0;overflow:hidden;cursor:pointer;gap:8px}
+#root .hg-app .hg-forlater-item[data-expanded=false]{flex:0 0 auto;width:144px;height:144px;max-width:100%;padding:30px 12px 12px!important;display:flex;flex-direction:column;justify-content:flex-start}
+#root .hg-app .hg-forlater-item[data-expanded=true]{flex:1 1 100%;width:min(100%,480px);max-width:480px;padding:34px 16px 14px!important;cursor:default}
+#root .hg-forlater-item[data-sg] .hg-forlater-remove{top:4px;right:6px;width:24px;height:24px;z-index:3}
+#root .hg-app>.hg-forlater-item.saved-floating{position:fixed!important;inset:0 auto auto 0;z-index:99999;width:144px;height:144px;margin:0;pointer-events:none;box-shadow:0 14px 30px -10px rgba(0,0,0,.35)!important}
+.saved-floating *{pointer-events:none!important}
+#root .hg-forlater-item.saved-placeholder{opacity:.22}
+.plan-cal{display:flex;flex-direction:column}
+.plan-inbox{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px;min-height:72px;padding:10px;border:1px dashed var(--g-edge-soft,var(--edge-soft,#323a47));border-radius:16px;background:color-mix(in srgb,var(--g-chip,var(--chip,#1a2029)) 55%,transparent)}
+.plan-caption{display:block;width:100%;font-size:13px;font-weight:650;color:var(--g-label,var(--label))}
+.plan-hint{margin-left:6px;font-size:12px;font-weight:500;color:var(--g-label2,var(--label2))}
+.plan-inbox .hg-forlater-empty{width:100%;padding:0}
+.plan-nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.plan-nav .hg-button{min-width:34px;min-height:32px;justify-content:center;font-size:16px;line-height:1}
+.plan-month{min-width:9.5em;text-align:center;font-size:14px;font-weight:650;color:var(--g-label,var(--label))}
+.plan-other{font-size:12px;color:var(--g-label2,var(--label2))}
+.plan-scroll{overflow-x:auto;padding:2px 2px 6px}
+.plan-grid{display:grid;grid-template-columns:repeat(7,minmax(128px,1fr));gap:6px}
+.plan-weekday{padding:4px 8px;font-size:12px;font-weight:600;color:var(--g-label2,var(--label2))}
+.plan-day{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:96px;padding:6px;border:1px solid var(--g-edge-soft,var(--edge-soft,#323a47));border-radius:12px;background:color-mix(in srgb,var(--g-chip,var(--chip,#1a2029)) 40%,transparent)}
+.plan-day>.plan-caption{font-size:12px;font-weight:600;color:var(--g-label2,var(--label2))}
+.plan-day.plan-today>.plan-caption{color:var(--g-blue,var(--blue,#529af1))}
+[data-plan-day].plan-over{outline:2px solid #529af1;outline-offset:-2px;background:rgba(82,139,205,.14)}
+#root .hg-app .plan-day .hg-forlater-item[data-expanded=false]{flex:0 0 auto;width:100%;height:92px;padding:24px 10px 8px!important;border-radius:14px!important}
+.plan-day .hg-forlater-item[data-expanded=false] .saved-preview{-webkit-line-clamp:2;font-size:12px}
+#root .hg-app .plan-day .hg-forlater-item[data-expanded=true]{position:relative;z-index:30;flex:0 0 auto;width:320px;max-width:none}
+#root .hg-app .plan-day:is([data-col="4"],[data-col="5"],[data-col="6"]) .hg-forlater-item[data-expanded=true]{margin-left:calc(100% - 320px)!important}
+.plan-date{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--g-label2,var(--label2))}
+.plan-date input{font:inherit;font-size:13px;color:var(--g-label,var(--label));background:var(--g-chip,var(--chip,#1a2029));border:1px solid var(--g-edge-soft,var(--edge-soft,#323a47));border-radius:8px;padding:4px 8px}
+.plan-date small{flex-basis:100%;font-size:11.5px}
+@media(prefers-reduced-motion:reduce){.floating-draft,.saved-floating,.hg-forlater-item{animation-duration:.01ms!important;transition-duration:.01ms!important}}`;
 const APPROVE_GLOW_CSS = "/* Approved glow, restored on top of the glass skin. The pulse lives on ::after because the skin\n   pins box-shadow with !important on the button itself (animations cannot override that). */\n#root .hg-app .hg-approve-button[aria-pressed=true]{--hg-glow:#4ADE80;position:relative!important;overflow:visible!important;opacity:1!important;background:color-mix(in srgb,var(--hg-glow) 18%,var(--g-chip))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--hg-glow) 55%,transparent)!important}#root .hg-app.hg-light .hg-approve-button[aria-pressed=true]{--hg-glow:#22c55e}#root .hg-app .hg-approve-button[aria-pressed=true]::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 10px var(--hg-glow),0 0 22px color-mix(in srgb,var(--hg-glow) 60%,transparent);animation:hgApproveGlow 2s ease-in-out infinite}@keyframes hgApproveGlow{0%,100%{box-shadow:0 0 8px var(--hg-glow)}50%{box-shadow:0 0 18px var(--hg-glow),0 0 28px color-mix(in srgb,var(--hg-glow) 40%,transparent)}}#root .hg-app.hg-light .hg-nw-label{color:color-mix(in srgb,var(--g-orange) 75%,#000)!important}@media(prefers-reduced-motion:reduce){#root .hg-app .hg-approve-button[aria-pressed=true]::after{animation:none}}";
 const BgPicker = ({ active, onPick }) => {
   const [open, setOpen] = useState(false);
@@ -793,6 +855,260 @@ const BgPicker = ({ active, onPick }) => {
       })),
       React.createElement("div", { className: "hg-bgpick-name" }, cur.name)));
 };
+function planDaysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+function planDayKey(y, m, d) { return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
+const FL_ORDER_KEY = "board-forlater-order";
+let flAssignDay = (uid, day) => {
+  const F = window.__hgForLater;
+  if (F && typeof F.assignDay === "function") return F.assignDay(uid, day);
+  return false;
+};
+const reducedMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+const planEdgeX = (x, y) => {
+  const h = document.elementFromPoint(x, y);
+  const sc = h && h.closest ? h.closest(".plan-scroll") : null;
+  if (!sc || sc.scrollWidth <= sc.clientWidth + 1) return false;
+  const r = sc.getBoundingClientRect();
+  const v = x < r.left + 44 ? -10 : x > r.right - 44 ? 10 : 0;
+  if (!v) return false;
+  const b = sc.scrollLeft;
+  sc.scrollLeft += v;
+  return sc.scrollLeft !== b;
+};
+function installForLater() {
+  let arranging = false;
+  const editing = () => !!document.querySelector(".hg-forlater .hg-is-editing,.hg-forlater textarea");
+  const FL = () => window.__hgForLater;
+  const assign = (uid, day) => flAssignDay(uid, day);
+  function arrangeSaved(event, art, handle) {
+    if (event.button !== 0 || event.isPrimary === false || editing()) return;
+    const pointer = event.pointerId, startX = event.clientX, startY = event.clientY;
+    let ghost = null, hot = null, ex = 0, ey = 0, raf = 0;
+    const hotAt = (x, y) => {
+      const u = document.elementFromPoint(x, y);
+      const hb = u && u.closest ? u.closest("[data-plan-day]") : null;
+      if (hb !== hot) { if (hot) hot.classList.remove("plan-over"); hot = hb; if (hot) hot.classList.add("plan-over"); }
+    };
+    const tick = () => {
+      raf = 0; if (!ghost) return;
+      const dy = ey < 56 ? -12 : ey > innerHeight - 56 ? 12 : 0;
+      let moved = planEdgeX(ex, ey);
+      if (dy) { const b = scrollY; window.scrollBy(0, dy); if (b !== scrollY) moved = true; }
+      if (moved) hotAt(ex, ey);
+      if (dy || moved) raf = requestAnimationFrame(tick);
+    };
+    try { handle.setPointerCapture(pointer); } catch (_) {}
+    const move = (e) => {
+      if (e.pointerId !== pointer) return;
+      if (!ghost && Math.hypot(e.clientX - startX, e.clientY - startY) < 5) return;
+      if (!ghost) {
+        arranging = true;
+        ghost = art.cloneNode(true);
+        ghost.inert = true;
+        ghost.removeAttribute("data-forlater-uid");
+        ghost.setAttribute("aria-hidden", "true");
+        ghost.dataset.expanded = "false";
+        const d = ghost.querySelector(".saved-details");
+        if (d) d.hidden = true;
+        ghost.classList.add("saved-floating");
+        (art.closest(".hg-app") || document.body).append(ghost);
+        art.classList.add("saved-placeholder");
+      }
+      e.preventDefault();
+      ghost.style.transform = "translate(" + (e.clientX - 72) + "px," + (e.clientY - 13) + "px)" + (reducedMotion() ? "" : " rotate(-1.5deg)");
+      hotAt(e.clientX, e.clientY);
+      ex = e.clientX; ey = e.clientY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const end = (e) => {
+      if (e.pointerId !== undefined && e.pointerId !== pointer) return;
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+      window.removeEventListener("blur", end);
+      window.removeEventListener("keydown", esc);
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      const dropBin = hot;
+      if (hot) { hot.classList.remove("plan-over"); hot = null; }
+      if (!ghost) { arranging = false; return; }
+      const drop = e.type === "pointerup" ? (document.elementFromPoint(e.clientX, e.clientY)) : null;
+      const bin = drop && drop.closest ? drop.closest("[data-plan-day]") : dropBin;
+      art.classList.remove("saved-placeholder");
+      ghost.remove(); ghost = null; arranging = false;
+      if (e.type === "pointerup" && bin) assign(art.dataset.forlaterUid || "", bin.dataset.planDay || "");
+    };
+    const esc = (e) => { if (e.key === "Escape") { e.preventDefault(); end(e); } };
+    window.addEventListener("pointermove", move, { passive: false });
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    window.addEventListener("blur", end);
+    window.addEventListener("keydown", esc);
+  }
+  const onSavedGrip = (e) => {
+    const handle = e.target && e.target.closest ? e.target.closest(".saved-grip") : null;
+    if (!handle || !handle.closest(".hg-forlater")) return;
+    const art = handle.closest("[data-forlater-uid]");
+    if (art) arrangeSaved(e, art, handle);
+  };
+  document.addEventListener("pointerdown", onSavedGrip, true);
+
+  const beginCardDrag = (e, node) => {
+    if (e.button !== 0 || e.isPrimary === false) return;
+    const cId = node.dataset.cardId;
+    if (!cId) return;
+    const grid = node.parentElement;
+    const pointer = e.pointerId, sourceSlot = String(cId).split("-")[0];
+    let x = e.clientX, y = e.clientY, startX = x, startY = y;
+    let hotDay = null, active = false, marker = null, frame = 0, hover = null, transientDrawer = null, blockedSlot = null;
+    const pickup = node.getBoundingClientRect();
+    const grabX = startX - pickup.left, grabY = startY - pickup.top;
+    const reduced = reducedMotion();
+    const lift = () => {
+      marker = document.createElement("div");
+      marker.className = "floating-draft";
+      marker.inert = true;
+      marker.setAttribute("aria-hidden", "true");
+      marker.style.width = pickup.width + "px";
+      const face = node.cloneNode(true);
+      face.removeAttribute("data-card-id");
+      face.dataset.floatingFace = "";
+      face.querySelectorAll("[id]").forEach((ch) => ch.removeAttribute("id"));
+      face.style.cssText = "";
+      face.style.height = pickup.height + "px";
+      face.style.setProperty("--slot-accent", getComputedStyle(node).getPropertyValue("--slot-accent"));
+      marker.append(face);
+      (node.closest(".hg-app") || document.body).append(marker);
+      if (!reduced && typeof face.animate === "function") face.animate([{ transform: "scale(1)" }, { transform: "scale(1.035) rotate(-2deg)" }, { transform: "scale(1.025) rotate(-.6deg)" }], { duration: 310, fill: "forwards" });
+    };
+    const settle = (destination, shrink) => {
+      const m = marker; if (!m) return; marker = null;
+      if (reduced || !destination) { m.remove(); return; }
+      const from = m.getBoundingClientRect(), to = destination.getBoundingClientRect();
+      const ratio = shrink ? Math.min(.16, to.width / from.width, to.height / from.height) : 1;
+      const left = shrink ? to.left + (to.width - from.width * ratio) / 2 : to.left;
+      const top = shrink ? to.top + (to.height - from.height * ratio) / 2 : to.top;
+      if (!reduced && typeof m.animate === "function") {
+        const p = m.animate([{ transform: m.style.transform, opacity: 1 }, { transform: "translate(" + left + "px," + top + "px) scale(" + ratio + ")", opacity: shrink ? 0 : 1 }], { duration: shrink ? 340 : 190, easing: "cubic-bezier(.22,.72,.25,1)", fill: "forwards" });
+        const done = () => m.remove();
+        if (p && p.finished) p.finished.then(done, done); else done();
+      } else m.remove();
+    };
+    const update = () => {
+      const hit = document.elementFromPoint(x, y);
+      const zone = hit && hit.closest ? hit.closest(".hg-forlater") : null;
+      const sl = hit && hit.closest ? hit.closest("[data-slot-id]") : null;
+      const blocked = !zone && sl && sl.dataset.slotId !== sourceSlot ? sl : null;
+      if (blocked !== blockedSlot) {
+        if (blockedSlot) blockedSlot.classList.remove("drop-blocked");
+        blockedSlot = blocked;
+        if (blockedSlot) blockedSlot.classList.add("drop-blocked");
+        if (marker) marker.classList.toggle("over-blocked-slot", !!blocked);
+      }
+      if (hover !== zone) { if (hover) hover.classList.remove("drop-target"); hover = zone; if (hover) hover.classList.add("drop-target"); }
+      const dz = zone && hit && hit.closest ? hit.closest("[data-plan-day]") : null;
+      if (dz !== hotDay) { if (hotDay) hotDay.classList.remove("plan-over"); hotDay = dz; if (hotDay) hotDay.classList.add("plan-over"); }
+      if (transientDrawer && zone !== transientDrawer) { const F = FL(); if (F && F.open) F.open(false); transientDrawer = null; }
+      if (zone && zone.matches && zone.matches('.hg-forlater[data-open="false"]')) { const F = FL(); if (F && F.open) { transientDrawer = zone; F.open(true); } }
+    };
+    const scrollEdge = () => {
+      const speed = y < 55 ? -12 : y > innerHeight - 55 ? 12 : 0;
+      let moved = planEdgeX(x, y);
+      if (speed) { const prev = scrollY; window.scrollBy(0, speed); if (prev !== scrollY) moved = true; }
+      if (moved) update();
+      frame = requestAnimationFrame(scrollEdge);
+    };
+    const move = (ev) => {
+      if (ev.pointerId !== pointer) return;
+      x = ev.clientX; y = ev.clientY;
+      if (!active && Math.hypot(x - startX, y - startY) < 6) return;
+      if (!active) {
+        active = true;
+        const sel = window.getSelection(); if (sel) sel.removeAllRanges();
+        lift();
+        node.classList.add("drop-placeholder");
+        document.body.classList.add("hg-dragging");
+        frame = requestAnimationFrame(scrollEdge);
+      }
+      ev.preventDefault();
+      if (marker) marker.style.transform = "translate(" + (x - grabX) + "px," + (y - grabY) + "px)";
+      update();
+    };
+    const end = (ev) => {
+      if (ev.pointerId !== undefined && ev.pointerId !== pointer) return;
+      const drop = active && ev.type === "pointerup";
+      const t0 = drop ? document.elementFromPoint(ev.clientX, ev.clientY) : null;
+      const target = t0 && t0.closest ? t0.closest(".hg-forlater,[data-slot-id]") : null;
+      const external = !!(target && target.matches && target.matches(".hg-forlater"));
+      if (blockedSlot) blockedSlot.classList.remove("drop-blocked");
+      if (marker) marker.classList.remove("over-blocked-slot");
+      const dayEl = external && t0 && t0.closest ? t0.closest("[data-plan-day]") : null;
+      const day = dayEl ? dayEl.dataset.planDay : (external ? "" : undefined);
+      if (hotDay) { hotDay.classList.remove("plan-over"); hotDay = null; }
+      cancelAnimationFrame(frame);
+      settle(external && target ? (dayEl || target.querySelector(".hg-forlater-toggle") || target) : node, external);
+      if (hover) hover.classList.remove("drop-target");
+      node.classList.remove("drop-placeholder");
+      document.body.classList.remove("hg-dragging");
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+      window.removeEventListener("blur", end);
+      window.removeEventListener("keydown", escape);
+      if (transientDrawer) { const F = FL(); if (F && F.open) F.open(false); transientDrawer = null; }
+      if (!drop) return;
+      if (external) {
+        const lb = node.querySelector(".hg-later-button");
+        if (lb && lb.getAttribute("aria-pressed") !== "true") lb.click();
+        if (day !== undefined) assign((typeof DATE !== "undefined" ? DATE : "") + ":" + cId, day || "");
+      }
+    };
+    const escape = (ev) => { if (ev.key === "Escape") { ev.preventDefault(); end(ev); } };
+    window.addEventListener("pointermove", move, { passive: false });
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    window.addEventListener("blur", end);
+    window.addEventListener("keydown", escape);
+  };
+  const onCardGrip = (e) => {
+    const handle = e.target && e.target.closest ? e.target.closest(".hg-grip") : null;
+    if (!handle) return;
+    const node = handle.closest("[data-card-id]");
+    if (node) beginCardDrag(e, node);
+  };
+  document.addEventListener("pointerdown", onCardGrip, true);
+
+  const onEsc = (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    const box = document.querySelector('.hg-forlater[data-open="true"]');
+    if (!box || editing() || document.querySelector(".floating-draft,.saved-floating,.hg-themes-menu,.hg-bgpick-pop,.hg-bright-pop")) return;
+    if (arranging || document.body.classList.contains("hg-dragging")) return;
+    const F = FL();
+    if (F && typeof F.open === "function") {
+      F.open(false);
+      const t = box.querySelector(".hg-forlater-toggle");
+      if (t && t.focus) t.focus({ preventScroll: true });
+    }
+  };
+  window.addEventListener("keydown", onEsc);
+  const onDown = (e) => {
+    const box = document.querySelector('.hg-forlater[data-open="true"]');
+    if (!box) return;
+    const t = e.target;
+    if (!t || !t.isConnected || box.contains(t)) return;
+    if (t.closest && t.closest(".hg-themes,.hg-bright-pop,.hg-bgpick,.hg-bgpick-pop,.hg-grip,.saved-floating,.floating-draft,.hg-later-button,.hg-later-chip,#hg-sync-status,#masum-sync-label")) return;
+    if (arranging || document.body.classList.contains("hg-dragging") || editing()) return;
+    const F = FL();
+    if (F && typeof F.open === "function") F.open(false);
+  };
+  document.addEventListener("pointerdown", onDown, true);
+  return () => {
+    document.removeEventListener("pointerdown", onSavedGrip, true);
+    document.removeEventListener("pointerdown", onCardGrip, true);
+    window.removeEventListener("keydown", onEsc);
+    document.removeEventListener("pointerdown", onDown, true);
+    flAssignDay = () => false;
+  };
+}
 function useForLater(boardDate) {
   const store = () => typeof BoardSync !== "undefined" && BoardSync.storage ? BoardSync.storage : BoardSync.storage;
   const read = () => { try { return laterParse(store().getItem(LATER_KEY)); } catch { return {}; } };
@@ -831,10 +1147,29 @@ function useForLater(boardDate) {
     write({ ...cur, [uid]: { ...cur[uid], text, updatedAt: now } });
     return true;
   };
+  const assignDay = (uid, day) => {
+    if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
+    const cur = laterMerge(read(), items);
+    if (!laterActive(cur[uid])) return false;
+    if ((cur[uid].planDay || "") === day) return true;
+    const now = Date.now();
+    const it = cur[uid];
+    write({ ...cur, [uid]: { ...it, planDay: day, plannedAt: Math.max(now, (Number(it.plannedAt) || 0) + 1), savedAt: Math.max(now, (Number(it.savedAt) || 0) + 1) } });
+    return true;
+  };
   const list = Object.values(items).filter(laterActive).sort((a, b) => b.savedAt - a.savedAt);
   const isSaved = (cardId) => laterActive(items[boardDate + ":" + cardId]);
-  useEffect(() => { window.__hgForLater = { items: () => read(), key: LATER_KEY, store: "masum_state day=global kind=forlater" }; });
-  return { items, list, save, remove, update, isSaved };
+  useEffect(() => {
+    window.__hgForLater = {
+      items: () => read(),
+      key: LATER_KEY,
+      store: "masum_state day=global kind=forlater",
+      open: (on) => { if (typeof window.__hgForLaterOpen === "function") window.__hgForLaterOpen(!!on); },
+      sync: () => { try { if (typeof BoardSync !== "undefined" && BoardSync.flush) BoardSync.flush(); } catch (_) {} },
+      assignDay
+    };
+  });
+  return { items, list, save, remove, update, isSaved, assignDay };
 }
 function laterCopyText(text, then) {
   const fallback = () => {
@@ -848,6 +1183,16 @@ function laterCopyText(text, then) {
 }
 function ForLaterBox({ later, open, setOpen, fb, mark, applyEdit }) {
   const store = () => typeof BoardSync !== "undefined" && BoardSync.storage ? BoardSync.storage : BoardSync.storage;
+  const now0 = new Date();
+  const [calMonth, setCalMonth] = useState({ y: now0.getFullYear(), m: now0.getMonth() });
+  const [expanded, setExpanded] = useState({});
+  useEffect(() => {
+    window.__hgPlanCal = {
+      daysInMonth: planDaysInMonth,
+      setMonth: (y, m) => setCalMonth({ y, m }),
+      month: () => calMonth
+    };
+  }, [calMonth]);
   const [copied, setCopied] = useState("");
   const [extraFb, setExtraFb] = useState({});
   const [editingUid, setEditingUid] = useState("");
@@ -861,7 +1206,7 @@ function ForLaterBox({ later, open, setOpen, fb, mark, applyEdit }) {
     const e = { ...(bag[cardId] || {}) };
     if (value === undefined || value === false || value === null) delete e[field]; else e[field] = value;
     const n = { ...bag };
-    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !e.quote && !hasEdit(e) && !(e.note && String(e.note).trim())) delete n[cardId];
+    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !hasEdit(e) && !(e.note && String(e.note).trim())) delete n[cardId];
     else n[cardId] = e;
     writeBag(d, n);
     setExtraFb((m) => ({ ...m, [d]: n }));
@@ -924,41 +1269,89 @@ function ForLaterBox({ later, open, setOpen, fb, mark, applyEdit }) {
       React.createElement("span", { className: "hg-forlater-count" }, "(" + later.list.length + ")")
     ),
     open && React.createElement("div", { className: "hg-forlater-list" },
-      !later.list.length && React.createElement("div", { className: "hg-forlater-empty" }, "Nothing saved yet. Tap the bookmark on any card to keep it here."),
-      later.list.map((it) => {
-        const a = isApproved(it), editing = editingUid === it.uid;
-        return React.createElement("article", { key: it.uid, className: "hg-forlater-item", "data-forlater-uid": it.uid, "data-approved": a ? "" : void 0 },
-          React.createElement("button", { type: "button", className: "hg-forlater-remove", title: "Remove from For later", "aria-label": "Remove " + it.label + " from For later", onClick: () => later.remove(it.uid) }, "\u00d7"),
-          React.createElement("div", { className: "hg-forlater-meta" },
-            React.createElement("span", { className: "hg-forlater-tag" }, "Slot " + it.slot + " \u00b7 " + it.label),
-            it.type ? React.createElement("span", null, it.type) : null,
-            a ? React.createElement("span", { className: "hg-card-status", style: { color: APPROVE_C, border: "1px solid " + APPROVE_C } }, "Approved") : null,
-            it.updatedAt ? React.createElement("span", { className: "hg-card-status hg-edited-badge" }, "Edited") : null
-          ),
-          it.post ? React.createElement("div", { className: "hg-forlater-topic" }, it.post) : null,
-          editing ? React.createElement("div", { className: "hg-card-edit" },
-            React.createElement("textarea", { value: editDraft, onChange: (e) => setEditDraft(e.target.value), "aria-label": "Edit " + it.label, autoFocus: true }),
-            React.createElement("div", { className: "hg-card-edit-actions" },
-              React.createElement("button", { className: "hg-button", title: "Save", "aria-label": "Save", onClick: () => saveEdit(it) }, "Save"),
-              React.createElement("button", { className: "hg-button", title: "Cancel", "aria-label": "Cancel", onClick: cancelEdit }, "Cancel"),
-              React.createElement("span", { className: "hg-card-edit-meta" }, editDraft.length + " chars")
+      (function () {
+        const y = calMonth.y, m = calMonth.m, days = planDaysInMonth(y, m);
+        const today = planDayKey(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+        const monthPrefix = y + "-" + String(m + 1).padStart(2, "0");
+        const unscheduled = later.list.filter((it) => !it.planDay);
+        const inMonth = later.list.filter((it) => it.planDay && it.planDay.indexOf(monthPrefix + "-") === 0);
+        const other = later.list.filter((it) => it.planDay && it.planDay.indexOf(monthPrefix + "-") !== 0).length;
+        const renderItem = (it) => {
+          const a = isApproved(it), editing = editingUid === it.uid, openItem = !!expanded[it.uid] || editing;
+          const name = "Slot " + it.slot + " \u00b7 " + it.label;
+          const flip = () => {
+            if (editing) return;
+            setExpanded((prev) => ({ ...prev, [it.uid]: !prev[it.uid] }));
+          };
+          return React.createElement("article", { key: it.uid, className: "hg-forlater-item" + (editing ? " hg-is-editing" : ""), "data-forlater-uid": it.uid, "data-sg": "1", "data-expanded": String(openItem), "data-approved": a ? "" : void 0, onClick: (e) => { if (!e.target.closest("button,a,textarea,input,select,label")) flip(); } },
+            React.createElement("button", { type: "button", className: "saved-grip", title: "Drag to pick a posting date", "aria-label": "Drag " + name + " to pick a posting date" }),
+            React.createElement("button", { type: "button", className: "hg-forlater-remove", title: "Remove from For later", "aria-label": "Remove " + it.label + " from For later", onClick: () => later.remove(it.uid) }, "\u00d7"),
+            React.createElement("button", { type: "button", className: "saved-card-toggle", "aria-expanded": openItem, "aria-label": (openItem ? "Collapse " : "Expand ") + name, onClick: flip },
+              React.createElement("span", { className: "saved-label" }, name),
+              React.createElement("span", { className: "saved-disclosure", "aria-hidden": true }, openItem ? "Collapse \u25b4" : "\u25be"),
+              React.createElement("span", { className: "saved-preview" }, it.text || "")
             ),
-            editErr ? React.createElement("div", { className: "hg-card-edit-err", role: "alert" }, editErr) : null
-          ) : React.createElement("div", { className: "hg-forlater-text" }, it.text),
-          React.createElement("div", { className: "hg-forlater-dates" }, "From " + fmtBoard(it.boardDate) + " board \u00b7 Saved " + fmtSaved(it.savedAt)),
-          React.createElement("div", { className: "hg-forlater-actions" },
-            React.createElement("button", { type: "button", className: "hg-gem-button hg-edit-button", "data-label": "Edit", "aria-label": "Edit", onClick: () => beginEdit(it) },
-              React.createElement(Ico, { n: "PencilEdit02Icon", fill: "none" })),
-            approveBtn(it, a),
-            React.createElement("a", { className: "hg-post-link", href: urlOf(it.text), target: "_blank", rel: "noopener noreferrer" },
-              React.createElement(HgIcon, null, React.createElement(Ico, { n: "LinkSquare02" })),
-              "Post on X"),
-            React.createElement("button", { type: "button", className: "hg-button", onClick: () => copy(it) },
-              React.createElement(HgIcon, null, React.createElement(Ico, { n: copied === it.uid ? "Tick02" : "Copy01" })),
-              copied === it.uid ? "Copied \u2713" : "Copy")
-          )
+            React.createElement("div", { className: "saved-details", hidden: !openItem },
+              React.createElement("div", { className: "hg-forlater-meta" },
+                React.createElement("span", { className: "hg-forlater-tag" }, name),
+                it.type ? React.createElement("span", null, it.type) : null,
+                a ? React.createElement("span", { className: "hg-card-status", style: { color: APPROVE_C, border: "1px solid " + APPROVE_C } }, "Approved") : null,
+                it.updatedAt ? React.createElement("span", { className: "hg-card-status hg-edited-badge" }, "Edited") : null
+              ),
+              it.post ? React.createElement("div", { className: "hg-forlater-topic" }, it.post) : null,
+              editing ? React.createElement("div", { className: "hg-card-edit" },
+                React.createElement("textarea", { value: editDraft, onChange: (e) => setEditDraft(e.target.value), "aria-label": "Edit " + it.label, autoFocus: true }),
+                React.createElement("div", { className: "hg-card-edit-actions" },
+                  React.createElement("button", { className: "hg-button", title: "Save", "aria-label": "Save", onClick: () => saveEdit(it) }, "Save"),
+                  React.createElement("button", { className: "hg-button", title: "Cancel", "aria-label": "Cancel", onClick: cancelEdit }, "Cancel"),
+                  React.createElement("span", { className: "hg-card-edit-meta" }, editDraft.length + " chars")
+                ),
+                editErr ? React.createElement("div", { className: "hg-card-edit-err", role: "alert" }, editErr) : null
+              ) : React.createElement("div", { className: "hg-forlater-text" }, it.text),
+              React.createElement("div", { className: "hg-forlater-dates" }, "From " + fmtBoard(it.boardDate) + " board \u00b7 Saved " + fmtSaved(it.savedAt)),
+              React.createElement("label", { className: "plan-date" },
+                React.createElement("span", null, "Posting date"),
+                React.createElement("input", { type: "date", value: it.planDay || "", "aria-label": "Posting date for " + name, onChange: (e) => { const v = e.target.value; if (v) { const p = v.split("-").map(Number); setCalMonth({ y: p[0], m: p[1] - 1 }); } if (later.assignDay) later.assignDay(it.uid, v || ""); } }),
+                React.createElement("small", null, "Planning only \u2014 nothing is posted until you press Post on X.")
+              ),
+              React.createElement("div", { className: "hg-forlater-actions" },
+                React.createElement("button", { type: "button", className: "hg-gem-button hg-edit-button", "data-label": "Edit", "aria-label": "Edit", onClick: () => beginEdit(it) },
+                  React.createElement(Ico, { n: "PencilEdit02Icon", fill: "none" })),
+                approveBtn(it, a),
+                React.createElement("a", { className: "hg-post-link", href: urlOf(it.text), target: "_blank", rel: "noopener noreferrer" },
+                  React.createElement(HgIcon, null, React.createElement(Ico, { n: "LinkSquare02" })),
+                  "Post on X"),
+                React.createElement("button", { type: "button", className: "hg-button", onClick: () => copy(it) },
+                  React.createElement(HgIcon, null, React.createElement(Ico, { n: copied === it.uid ? "Tick02" : "Copy01" })),
+                  copied === it.uid ? "Copied \u2713" : "Copy")
+              )
+            )
+          );
+        };
+        const inbox = React.createElement("section", { className: "plan-inbox", "data-plan-day": "", "aria-label": "Unscheduled" },
+          React.createElement("strong", { className: "plan-caption" }, "Unscheduled", React.createElement("span", { className: "plan-hint" }, "Saved drafts without a posting date \u00b7 drag one onto a day to plan it")),
+          !later.list.length ? React.createElement("div", { className: "hg-forlater-empty" }, "Nothing saved yet. Tap the bookmark on any card to keep it here.") : null,
+          unscheduled.map(renderItem)
         );
-      })
+        const title = new Date(y, m, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+        const nav = React.createElement("div", { className: "plan-nav" },
+          React.createElement("button", { type: "button", className: "hg-button plan-arrow", "aria-label": "Previous month", title: "Previous month", onClick: (e) => { e.stopPropagation(); setCalMonth({ y: m === 0 ? y - 1 : y, m: m === 0 ? 11 : m - 1 }); } }, "\u2039"),
+          React.createElement("strong", { className: "plan-month", "aria-live": "polite" }, title),
+          React.createElement("button", { type: "button", className: "hg-button plan-arrow", "aria-label": "Next month", title: "Next month", onClick: (e) => { e.stopPropagation(); setCalMonth({ y: m === 11 ? y + 1 : y, m: m === 11 ? 0 : m + 1 }); } }, "\u203a"),
+          React.createElement("span", { className: "plan-other" }, other ? other + " scheduled in other months" : "")
+        );
+        const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((n) => React.createElement("span", { key: n, className: "plan-weekday" }, n));
+        const cells = [];
+        for (let d = 1; d <= days; d++) {
+          const key = planDayKey(y, m, d), col = new Date(y, m, d).getDay();
+          const kids = inMonth.filter((it) => it.planDay === key);
+          cells.push(React.createElement("section", { key: key, className: "plan-day" + (key === today ? " plan-today" : ""), "data-plan-day": key, "data-col": String(col), "aria-label": new Date(y, m, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }), style: d === 1 ? { gridColumnStart: String(col + 1) } : void 0 },
+            React.createElement("strong", { className: "plan-caption" }, String(d)),
+            kids.map(renderItem)
+          ));
+        }
+        return React.createElement("div", { className: "plan-cal", "data-month": y + "-" + m }, inbox, nav, React.createElement("div", { className: "plan-scroll" }, React.createElement("div", { className: "plan-grid" }, weekdays, cells)));
+      })()
     )
   );
 }
@@ -992,6 +1385,11 @@ function App() {
 
   const later = useForLater(DATE);
   const [laterOpen, setLaterOpen] = useState(false);
+  useEffect(() => {
+    window.__hgForLaterOpen = setLaterOpen;
+    const stop = installForLater();
+    return () => { if (typeof stop === "function") stop(); delete window.__hgForLaterOpen; };
+  }, []);
   const [hidden, setHidden] = useState([]), [hist, setHist] = useState({}), [lastSlot, setLastSlot] = useState("");
   const [drafts, setDrafts] = useState({}), [nStat, setNStat] = useState({}), [flash, setFlash] = useState({}), [focN, setFocN] = useState("");
   const [showHidden, setShowHidden] = useState(false), [showHiddenSlots, setShowHiddenSlots] = useState({}), [type, setType] = useState("All"), [q, setQ] = useState(""), [copied, setCopied] = useState(""), [done, setDone] = useState([]), [tip, setTip] = useState("");
@@ -1189,7 +1587,7 @@ function App() {
     if (String(draft).length > 4000) { setEditErr("Text is too long (max 4000)."); return; }
     const id = c.id, n = { ...fb }, e = { ...n[id] || { note: "" } };
     if (draft === c.text) delete e.edit; else e.edit = draft;
-    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !e.quote && !hasEdit(e)) delete n[id];
+    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !hasEdit(e)) delete n[id];
     else n[id] = e;
     commit(slotOf(id), draft === c.text ? "clear edit " + c.label : "edit " + c.label, n, hidden, done);
     cancelEdit();
@@ -1199,7 +1597,7 @@ function App() {
     for (const r of ROWS) { const c = cardsFor(r).find((x) => x.id === id); if (c) { orig = c.text; break; } }
     const n = { ...fb }, e = { ...(n[id] || { note: "" }) };
     if (orig != null && draft === orig) delete e.edit; else e.edit = draft;
-    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !e.quote && !hasEdit(e)) delete n[id];
+    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !hasEdit(e)) delete n[id];
     else n[id] = e;
     commit(slotOf(id), (orig != null && draft === orig ? "clear edit " : "edit ") + (label || id), n, hidden, done);
   };
@@ -1314,8 +1712,8 @@ function App() {
           const e = raw[k];
           if (k.startsWith("slot-")) {
             if (e && typeof e.stars === "number" && e.stars >= 1 && e.stars <= 5) m[k] = { stars: e.stars, note: e.note || "" };
-          } else if (e && (e.copied || e.posted || e.hidden || e.gem || e.approved || e.needsWork || e.quote || hasEdit(e))) {
-            m[k] = { note: "", needsWork: e.needsWork, gem: e.gem, approved: e.approved, copied: e.copied, posted: e.posted, hidden: e.hidden, edit: e.edit, quote: e.quote };
+          } else if (e && (e.copied || e.posted || e.hidden || e.gem || e.approved || e.needsWork || hasEdit(e))) {
+            m[k] = { note: "", needsWork: e.needsWork, gem: e.gem, approved: e.approved, copied: e.copied, posted: e.posted, hidden: e.hidden, edit: e.edit };
           }
         });
         setFb(m);
@@ -1374,7 +1772,7 @@ function App() {
   const types = useMemo(() => ["All", ...Array.from(new Set(ROWS.map((r) => r.Type || "")))], []), ql = q.trim().toLowerCase(), total = ROWS.reduce((n, r) => n + cardsFor(r).length, 0);
   const tipStyle = (ac) => ({ background: "transparent", color: "#8e98aa", border: "1px solid #292f3a", borderRadius: 999, width: 20, height: 20, padding: 0, fontSize: 11, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", textDecoration: "none", boxSizing: "border-box", ["--hg-ac"]: ac });
   const trendingPanel = /* @__PURE__ */ React.createElement("section", { className: "hg-trending", "aria-label": "Trending today" }, /* @__PURE__ */ React.createElement("div", { className: "hg-trending-title" }, "Trending today \xB7 " + DATE_LABEL), /* @__PURE__ */ React.createElement("div", { className: "hg-trend-grid" }, TRENDING.items.map((t, i) => xPostUrl(t.xUrl) ? /* @__PURE__ */ React.createElement("a", { className: "hg-trend-card hg-trend-link", key: i, href: xPostUrl(t.xUrl), target: "_blank", rel: "noopener noreferrer", "aria-label": "Open the X post: " + t.title }, /* @__PURE__ */ React.createElement("div", { className: "hg-trend-title" }, t.title), /* @__PURE__ */ React.createElement("div", { className: "hg-trend-context" }, t.context), /* @__PURE__ */ React.createElement("div", { className: "hg-trend-x" }, "View post on X" + (t.xBy ? " · @" + t.xBy : "") + " ↗")) : /* @__PURE__ */ React.createElement("div", { className: "hg-trend-card", key: i }, /* @__PURE__ */ React.createElement("div", { className: "hg-trend-title" }, t.title), /* @__PURE__ */ React.createElement("div", { className: "hg-trend-context" }, t.context)))), /* @__PURE__ */ React.createElement("div", { className: "hg-trend-takeaways" }, /* @__PURE__ */ React.createElement("span", null, "Study takeaways: "), TRENDING.takeaways));
-  return /* @__PURE__ */ React.createElement("div", { className: "hg-app" + (isLight ? " hg-light" : "") + (bg ? " hg-bg-" + bg : ""), onPointerDown: (e) => { if (!String(tip || "").startsWith("ctx-")) return; const t = e.target; if (t && t.closest && t.closest(".hg-context-wrap")) return; if (tipTimer.current) { clearTimeout(tipTimer.current); tipTimer.current = 0; } setTip(""); } }, /* @__PURE__ */ React.createElement("style", null, bgCss), /* glass skin */ React.createElement("style", null, GLASS_CSS + APPROVE_GLOW_CSS), /* @__PURE__ */ React.createElement("div", { className: "hg-container" }, React.createElement(BgPicker, { active: activeBg, onPick: pickBg }), /* @__PURE__ */ React.createElement("h1", { className: "hg-title", style: { display: "flex", alignItems: "center", gap: 10 } }, /* @__PURE__ */ React.createElement(Ico, { n: "ShoppingBasket01", s: 28 }), "Masumparvej_ post drafts"), /* @__PURE__ */ React.createElement("div", { className: "hg-subtitle" }, DATE_LABEL + " (" + DATE + ") \xB7 " + ROWS.length + " posts \xB7 " + total + " drafts and variants \xB7 " + hidden.length + " hidden"), /* @__PURE__ */ React.createElement("div", { className: "hg-toolbar-primary" }, /* @__PURE__ */ React.createElement("select", { className: "hg-select", value: type, onChange: (e) => setType(e.target.value) }, types.map((t) => /* @__PURE__ */ React.createElement("option", { key: t, value: t }, t === "All" ? "All types" : t))), /* @__PURE__ */ React.createElement("input", { className: "hg-search", value: q, placeholder: "Search text\u2026", onChange: (e) => setQ(e.target.value) }), /* @__PURE__ */ React.createElement("button", { className: "hg-button", onClick: undo, disabled: !anyUndo, title: "Undo the most recent action across all slots" }, /* @__PURE__ */ React.createElement(HgIcon, null, /* @__PURE__ */ React.createElement(Ico, { n: "Undo" })), "Undo"), /* @__PURE__ */ React.createElement("button", { className: "hg-button", onClick: () => setShowHidden(!showHidden) }, /* @__PURE__ */ React.createElement(HgIcon, null, /* @__PURE__ */ React.createElement(Ico, { n: showHidden ? "ViewOffSlash" : "View" })), showHidden ? "Hide hidden" : "Show hidden" + (hidden.length ? " (" + hidden.length + ")" : ""))), /* @__PURE__ */ React.createElement("div", { className: "hg-toolbar-secondary" }, confirmClear && fbCount ? /* @__PURE__ */ React.createElement("span", { style: { display: "inline-flex", flexWrap: "wrap", gap: 8, alignItems: "center" } }, /* @__PURE__ */ React.createElement("span", { className: "hg-confirm-text" }, "Clear all feedback?"), /* @__PURE__ */ React.createElement("button", { className: "hg-button hg-danger-button", onClick: () => {
+  return /* @__PURE__ */ React.createElement("div", { className: "hg-app" + (isLight ? " hg-light" : "") + (bg ? " hg-bg-" + bg : ""), onPointerDown: (e) => { if (!String(tip || "").startsWith("ctx-")) return; const t = e.target; if (t && t.closest && t.closest(".hg-context-wrap")) return; if (tipTimer.current) { clearTimeout(tipTimer.current); tipTimer.current = 0; } setTip(""); } }, /* @__PURE__ */ React.createElement("style", null, bgCss), /* glass skin */ React.createElement("style", null, GLASS_CSS + APPROVE_GLOW_CSS + PLAN_CSS), /* @__PURE__ */ React.createElement("div", { className: "hg-container" }, React.createElement(BgPicker, { active: activeBg, onPick: pickBg }), /* @__PURE__ */ React.createElement("h1", { className: "hg-title", style: { display: "flex", alignItems: "center", gap: 10 } }, /* @__PURE__ */ React.createElement(Ico, { n: "ShoppingBasket01", s: 28 }), "Masumparvej_ post drafts"), /* @__PURE__ */ React.createElement("div", { className: "hg-subtitle" }, DATE_LABEL + " (" + DATE + ") \xB7 " + ROWS.length + " posts \xB7 " + total + " drafts and variants \xB7 " + hidden.length + " hidden"), /* @__PURE__ */ React.createElement("div", { className: "hg-toolbar-primary" }, /* @__PURE__ */ React.createElement("select", { className: "hg-select", value: type, onChange: (e) => setType(e.target.value) }, types.map((t) => /* @__PURE__ */ React.createElement("option", { key: t, value: t }, t === "All" ? "All types" : t))), /* @__PURE__ */ React.createElement("input", { className: "hg-search", value: q, placeholder: "Search text\u2026", onChange: (e) => setQ(e.target.value) }), /* @__PURE__ */ React.createElement("button", { className: "hg-button", onClick: undo, disabled: !anyUndo, title: "Undo the most recent action across all slots" }, /* @__PURE__ */ React.createElement(HgIcon, null, /* @__PURE__ */ React.createElement(Ico, { n: "Undo" })), "Undo"), /* @__PURE__ */ React.createElement("button", { className: "hg-button", onClick: () => setShowHidden(!showHidden) }, /* @__PURE__ */ React.createElement(HgIcon, null, /* @__PURE__ */ React.createElement(Ico, { n: showHidden ? "ViewOffSlash" : "View" })), showHidden ? "Hide hidden" : "Show hidden" + (hidden.length ? " (" + hidden.length + ")" : ""))), /* @__PURE__ */ React.createElement("div", { className: "hg-toolbar-secondary" }, confirmClear && fbCount ? /* @__PURE__ */ React.createElement("span", { style: { display: "inline-flex", flexWrap: "wrap", gap: 8, alignItems: "center" } }, /* @__PURE__ */ React.createElement("span", { className: "hg-confirm-text" }, "Clear all feedback?"), /* @__PURE__ */ React.createElement("button", { className: "hg-button hg-danger-button", onClick: () => {
     const n = {};
     Object.keys(fb).forEach((k) => {
       if (fb[k].hidden) n[k] = { hidden: true, note: "" };
@@ -1419,7 +1817,7 @@ function App() {
       const isHidden = hidden.includes(c.id), ghost = isHidden && !revealSlotHidden, g = !!fb[c.id]?.gem, a = !!fb[c.id]?.approved, rt = RATINGS[c.id], tc = rt ? tierColor(rt.score) : "", show = textOf(c, fb), laterSaved = later.isSaved(c.id), isEditing = editingId === c.id;
       if (ghost || slotFullyParked && !revealSlotHidden) return null;
       if (fb[c.id]?.needsWork) return /* @__PURE__ */ React.createElement("div", { key: c.id, "data-card-id": c.id, "data-later": laterSaved ? "" : void 0, className: "hg-card hg-card--nw" + (isHidden ? " is-hidden" : "") }, /* @__PURE__ */ React.createElement("span", { className: "hg-card-label", style: { margin: 0 } }, c.label), /* @__PURE__ */ React.createElement("span", { className: "hg-nw-label" }, "Needs work"), /* @__PURE__ */ React.createElement("span", { className: "hg-nw-preview", title: textOf(c, fb) }, textOf(c, fb)), laterButton(later, DATE, c, r, laterSaved, show, "title"), /* @__PURE__ */ React.createElement("button", { className: "hg-hide-button hg-nw-button", "aria-pressed": true, "data-label": "Expand (clear needs work)", "aria-label": "Expand card", onClick: () => mark(c.id, "needsWork", false, "expand " + c.label) }, /* @__PURE__ */ React.createElement(Ico, { n: "ViewOffSlash" })));
-      return /* @__PURE__ */ React.createElement("div", { key: c.id, "data-card-id": c.id, "data-later": laterSaved && !isEditing ? "" : void 0, className: "hg-card" + (c.label === "Draft" ? " hg-card--draft" : "") + (isHidden ? " is-hidden" : "") }, /* @__PURE__ */ React.createElement("div", { className: "hg-card-head" }, /* @__PURE__ */ React.createElement("div", { className: "hg-card-id" }, /* @__PURE__ */ React.createElement("span", { className: "hg-card-label" }, c.label), fb[c.id]?.copied && /* @__PURE__ */ React.createElement("span", { className: "hg-card-status", style: { color: PICK_C, border: "1px solid " + PICK_C + "80" } }, "Copied"), fb[c.id]?.posted && /* @__PURE__ */ React.createElement("span", { className: "hg-card-status", style: { color: "#60A5FA", border: "1px solid #60A5FA80" } }, "Opened in X"), g && /* @__PURE__ */ React.createElement("span", { className: "hg-card-status", style: { color: GEM_C, border: "1px solid " + GEM_C } }, "Posted \u2713"), fb[c.id]?.approved && /* @__PURE__ */ React.createElement("span", { className: "hg-card-status", style: { color: APPROVE_C, border: "1px solid " + APPROVE_C } }, "Approved"), hasEdit(fb[c.id]) && /* @__PURE__ */ React.createElement("span", { className: "hg-card-status hg-edited-badge" }, "Edited"), rt && /* @__PURE__ */ React.createElement("span", { style: { position: "relative", display: "inline-block" }, onMouseEnter: () => setTip(c.id), onMouseLeave: () => setTip("") }, /* @__PURE__ */ React.createElement("button", { className: "hg-score", "aria-label": "Engagement " + rt.score + " out of 10. " + rt.why, onFocus: () => setTip(c.id), onBlur: () => setTip(""), style: { color: tc, display: "inline-flex", alignItems: "center", gap: 3 } }, /* @__PURE__ */ React.createElement(Ico, { n: "Star", s: 11, fill: "currentColor" }), rt.score + "/10"), tip === c.id && /* @__PURE__ */ React.createElement("div", { className: "hg-tooltip", role: "tooltip", style: { width: 260, borderTopColor: ac } }, /* @__PURE__ */ React.createElement("div", { style: { color: tc, fontWeight: 700, marginBottom: 4 } }, tierName(rt.score) + " engagement \xB7 " + rt.score + "/10"), rt.why))), /* @__PURE__ */ React.createElement("div", { className: "hg-card-controls" }, laterButton(later, DATE, c, r, laterSaved, show), /* @__PURE__ */ React.createElement("button", { className: "hg-gem-button hg-edit-button", "data-label": "Edit", "aria-label": "Edit", onClick: () => beginEdit(c) }, /* @__PURE__ */ React.createElement(Ico, { n: "PencilEdit02Icon", fill: "none" })), /* @__PURE__ */ React.createElement("button", { className: "hg-gem-button hg-approve-button", "data-label": a ? "Approved (click to unmark)" : "Approved", "aria-pressed": a, "aria-label": "Approved", onClick: () => mark(c.id, "approved", !a, (a ? "unapprove " : "approve ") + c.label), style: { boxShadow: a ? "0 0 10px " + APPROVE_C + ",0 0 22px " + APPROVE_C + "99" : "none", animation: a ? "approvePulse 2s ease-in-out infinite" : "none", opacity: a ? 1 : 0.6, color: a ? APPROVE_C : void 0 } }, /* @__PURE__ */ React.createElement(Ico, { n: "CheckIcon", fill: "none" })), /* @__PURE__ */ React.createElement("button", { className: "hg-gem-button", "data-label": g ? "Posted (click to unmark)" : "I posted this", "aria-pressed": g, "aria-label": "Mark as posted", onClick: () => mark(c.id, "gem", !g, (g ? "unmark posted " : "posted ") + c.label), style: { boxShadow: g ? "0 0 10px " + GEM_C + ",0 0 22px " + ac + "99" : "none", animation: g ? "gemPulse 2s ease-in-out infinite" : "none", opacity: g ? 1 : 0.6, color: g ? GEM_C : void 0 } }, /* @__PURE__ */ React.createElement(Ico, { n: "Star", fill: g ? "currentColor" : "none" })), /* @__PURE__ */ React.createElement("button", { className: "hg-hide-button hg-nw-button", "aria-pressed": false, "data-label": "Needs improvement (not disliked) \u2014 collapse", "aria-label": "Needs work: collapse card", onClick: () => mark(c.id, "needsWork", true, "needs work " + c.label) }, /* @__PURE__ */ React.createElement(Ico, { n: "View" })), /* @__PURE__ */ React.createElement("button", { className: "hg-hide-button", "data-label": isHidden ? "Unhide" : "Hide", "aria-label": isHidden ? "Unhide" : "Hide", onClick: () => isHidden ? unhide(c.id) : hide(c.id) }, /* @__PURE__ */ React.createElement(Ico, { n: isHidden ? "Reload" : "Cancel01", s: 18 })))), laterSaved && laterChip(setLaterOpen), editingId === c.id ? /* @__PURE__ */ React.createElement("div", { className: "hg-card-edit" }, /* @__PURE__ */ React.createElement("textarea", { value: editDraft, onChange: (e) => setEditDraft(e.target.value), "aria-label": "Edit " + c.label, autoFocus: true }), /* @__PURE__ */ React.createElement("div", { className: "hg-card-edit-actions" }, /* @__PURE__ */ React.createElement("button", { className: "hg-button", title: "Save", "aria-label": "Save", onClick: () => saveEdit(c) }, "Save"), /* @__PURE__ */ React.createElement("button", { className: "hg-button", title: "Cancel", "aria-label": "Cancel", onClick: cancelEdit }, "Cancel"), /* @__PURE__ */ React.createElement("span", { className: "hg-card-edit-meta" }, editDraft.length + " chars")), editErr && /* @__PURE__ */ React.createElement("div", { className: "hg-card-edit-err", role: "alert" }, editErr)) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "hg-card-text" }, textOf(c, fb)), /* @__PURE__ */ React.createElement("div", { className: "hg-card-footer" }, (() => { const qu = quoteUrlOf(c.id), qo = quoteOn(fb, c.id); return qu ? React.createElement("button", { type: "button", className: "hg-button hg-quote-toggle", role: "checkbox", "aria-checked": qo, "aria-label": "Quote this post", title: qo ? "Quoting " + qu.replace("https://", "") + " \u00b7 click to post normally" : "Quote this post", onClick: () => mark(c.id, "quote", !qo, (qo ? "unquote " : "quote ") + c.label) }, React.createElement("span", { className: "hg-quote-box", "aria-hidden": "true" }, qo ? "\u2713" : ""), "Quote") : null; })(), React.createElement("a", { className: "hg-post-link", href: urlOf(quoteText(fb, c.id, textOf(c, fb))), target: "_blank", rel: "noopener noreferrer", onClick: () => mark(c.id, "posted", true, "open in X " + c.label), onAuxClick: () => mark(c.id, "posted", true, "open in X " + c.label) }, /* @__PURE__ */ React.createElement(HgIcon, null, /* @__PURE__ */ React.createElement(Ico, { n: "LinkSquare02" })), quoteOn(fb, c.id) ? "Quote on X" : "Post on X"), /* @__PURE__ */ React.createElement("button", { className: "hg-button hg-copy-button", onClick: () => copy(c) }, /* @__PURE__ */ React.createElement(HgIcon, null, /* @__PURE__ */ React.createElement(Ico, { n: copied === c.id ? "Tick02" : "Copy01" })), copied === c.id ? "Copied" : "Copy"))));
+      return /* @__PURE__ */ React.createElement("div", { key: c.id, "data-card-id": c.id, "data-later": laterSaved && !isEditing ? "" : void 0, className: "hg-card" + (c.label === "Draft" ? " hg-card--draft" : "") + (isHidden ? " is-hidden" : "") }, React.createElement("button", { type: "button", className: "hg-grip", title: "Drag to schedule in For later", "aria-label": "Drag " + c.label + " to schedule in For later" }, React.createElement("span", { className: "hg-grip-bar", "aria-hidden": true })), /* @__PURE__ */ React.createElement("div", { className: "hg-card-head" }, /* @__PURE__ */ React.createElement("div", { className: "hg-card-id" }, /* @__PURE__ */ React.createElement("span", { className: "hg-card-label" }, c.label), fb[c.id]?.copied && /* @__PURE__ */ React.createElement("span", { className: "hg-card-status", style: { color: PICK_C, border: "1px solid " + PICK_C + "80" } }, "Copied"), fb[c.id]?.posted && /* @__PURE__ */ React.createElement("span", { className: "hg-card-status", style: { color: "#60A5FA", border: "1px solid #60A5FA80" } }, "Opened in X"), g && /* @__PURE__ */ React.createElement("span", { className: "hg-card-status", style: { color: GEM_C, border: "1px solid " + GEM_C } }, "Posted \u2713"), fb[c.id]?.approved && /* @__PURE__ */ React.createElement("span", { className: "hg-card-status", style: { color: APPROVE_C, border: "1px solid " + APPROVE_C } }, "Approved"), hasEdit(fb[c.id]) && /* @__PURE__ */ React.createElement("span", { className: "hg-card-status hg-edited-badge" }, "Edited"), rt && /* @__PURE__ */ React.createElement("span", { style: { position: "relative", display: "inline-block" }, onMouseEnter: () => setTip(c.id), onMouseLeave: () => setTip("") }, /* @__PURE__ */ React.createElement("button", { className: "hg-score", "aria-label": "Engagement " + rt.score + " out of 10. " + rt.why, onFocus: () => setTip(c.id), onBlur: () => setTip(""), style: { color: tc, display: "inline-flex", alignItems: "center", gap: 3 } }, /* @__PURE__ */ React.createElement(Ico, { n: "Star", s: 11, fill: "currentColor" }), rt.score + "/10"), tip === c.id && /* @__PURE__ */ React.createElement("div", { className: "hg-tooltip", role: "tooltip", style: { width: 260, borderTopColor: ac } }, /* @__PURE__ */ React.createElement("div", { style: { color: tc, fontWeight: 700, marginBottom: 4 } }, tierName(rt.score) + " engagement \xB7 " + rt.score + "/10"), rt.why))), /* @__PURE__ */ React.createElement("div", { className: "hg-card-controls" }, laterButton(later, DATE, c, r, laterSaved, show), /* @__PURE__ */ React.createElement("button", { className: "hg-gem-button hg-edit-button", "data-label": "Edit", "aria-label": "Edit", onClick: () => beginEdit(c) }, /* @__PURE__ */ React.createElement(Ico, { n: "PencilEdit02Icon", fill: "none" })), /* @__PURE__ */ React.createElement("button", { className: "hg-gem-button hg-approve-button", "data-label": a ? "Approved (click to unmark)" : "Approved", "aria-pressed": a, "aria-label": "Approved", onClick: () => mark(c.id, "approved", !a, (a ? "unapprove " : "approve ") + c.label), style: { boxShadow: a ? "0 0 10px " + APPROVE_C + ",0 0 22px " + APPROVE_C + "99" : "none", animation: a ? "approvePulse 2s ease-in-out infinite" : "none", opacity: a ? 1 : 0.6, color: a ? APPROVE_C : void 0 } }, /* @__PURE__ */ React.createElement(Ico, { n: "CheckIcon", fill: "none" })), /* @__PURE__ */ React.createElement("button", { className: "hg-gem-button", "data-label": g ? "Posted (click to unmark)" : "I posted this", "aria-pressed": g, "aria-label": "Mark as posted", onClick: () => mark(c.id, "gem", !g, (g ? "unmark posted " : "posted ") + c.label), style: { boxShadow: g ? "0 0 10px " + GEM_C + ",0 0 22px " + ac + "99" : "none", animation: g ? "gemPulse 2s ease-in-out infinite" : "none", opacity: g ? 1 : 0.6, color: g ? GEM_C : void 0 } }, /* @__PURE__ */ React.createElement(Ico, { n: "Star", fill: g ? "currentColor" : "none" })), /* @__PURE__ */ React.createElement("button", { className: "hg-hide-button hg-nw-button", "aria-pressed": false, "data-label": "Needs improvement (not disliked) \u2014 collapse", "aria-label": "Needs work: collapse card", onClick: () => mark(c.id, "needsWork", true, "needs work " + c.label) }, /* @__PURE__ */ React.createElement(Ico, { n: "View" })), /* @__PURE__ */ React.createElement("button", { className: "hg-hide-button", "data-label": isHidden ? "Unhide" : "Hide", "aria-label": isHidden ? "Unhide" : "Hide", onClick: () => isHidden ? unhide(c.id) : hide(c.id) }, /* @__PURE__ */ React.createElement(Ico, { n: isHidden ? "Reload" : "Cancel01", s: 18 })))), laterSaved && laterChip(setLaterOpen), editingId === c.id ? /* @__PURE__ */ React.createElement("div", { className: "hg-card-edit" }, /* @__PURE__ */ React.createElement("textarea", { value: editDraft, onChange: (e) => setEditDraft(e.target.value), "aria-label": "Edit " + c.label, autoFocus: true }), /* @__PURE__ */ React.createElement("div", { className: "hg-card-edit-actions" }, /* @__PURE__ */ React.createElement("button", { className: "hg-button", title: "Save", "aria-label": "Save", onClick: () => saveEdit(c) }, "Save"), /* @__PURE__ */ React.createElement("button", { className: "hg-button", title: "Cancel", "aria-label": "Cancel", onClick: cancelEdit }, "Cancel"), /* @__PURE__ */ React.createElement("span", { className: "hg-card-edit-meta" }, editDraft.length + " chars")), editErr && /* @__PURE__ */ React.createElement("div", { className: "hg-card-edit-err", role: "alert" }, editErr)) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "hg-card-text" }, textOf(c, fb)), /* @__PURE__ */ React.createElement("div", { className: "hg-card-footer" }, (() => { const qu = quoteUrlOf(c.id), qo = quoteOn(fb, c.id); return qu ? React.createElement("button", { type: "button", className: "hg-button hg-quote-toggle", role: "checkbox", "aria-checked": qo, "aria-label": "Quote this post", title: qo ? "Quoting " + qu.replace("https://", "") + " \u00b7 click to post normally" : "Quote this post", onClick: () => mark(c.id, "quote", !qo, (qo ? "unquote " : "quote ") + c.label) }, React.createElement("span", { className: "hg-quote-box", "aria-hidden": "true" }, qo ? "\u2713" : ""), "Quote") : null; })(), React.createElement("a", { className: "hg-post-link", href: urlOf(quoteText(fb, c.id, textOf(c, fb))), target: "_blank", rel: "noopener noreferrer", onClick: () => mark(c.id, "posted", true, "open in X " + c.label), onAuxClick: () => mark(c.id, "posted", true, "open in X " + c.label) }, /* @__PURE__ */ React.createElement(HgIcon, null, /* @__PURE__ */ React.createElement(Ico, { n: "LinkSquare02" })), quoteOn(fb, c.id) ? "Quote on X" : "Post on X"), /* @__PURE__ */ React.createElement("button", { className: "hg-button hg-copy-button", onClick: () => copy(c) }, /* @__PURE__ */ React.createElement(HgIcon, null, /* @__PURE__ */ React.createElement(Ico, { n: copied === c.id ? "Tick02" : "Copy01" })), copied === c.id ? "Copied" : "Copy"))));
     })))));
     return slot === "3" ? /* @__PURE__ */ React.createElement("div", { key: "3-wrap" }, slotNode, trendingPanel) : slotNode;
   }), /* @__PURE__ */ React.createElement("div", { className: "hg-trending", style: { marginTop: 60 } }, /* @__PURE__ */ React.createElement("div", { className: "hg-trending-title" }, "UI/UX notes for the site"), /* @__PURE__ */ React.createElement("textarea", { className: "hg-note-input", value: uiDraft, placeholder: "Write UI/UX changes you want on this site\u2026", onChange: (e) => setUiDraft(e.target.value), onBlur: saveUi, rows: 4, style: { width: "100%", border: "1px solid #323a46", padding: "10px 12px", resize: "vertical", fontFamily: "inherit" } }), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, alignItems: "center", marginTop: 8 } }, /* @__PURE__ */ React.createElement("button", { className: "hg-button", disabled: !uiDraft.trim(), onMouseDown: (e) => e.preventDefault(), onClick: saveUi }, /* @__PURE__ */ React.createElement(HgIcon, null, /* @__PURE__ */ React.createElement(Ico, { n: "Tick02" })), "Save"), uiDraft && /* @__PURE__ */ React.createElement("button", { className: "hg-button", onMouseDown: (e) => e.preventDefault(), onClick: () => setUiDraft("") }, /* @__PURE__ */ React.createElement(HgIcon, null, /* @__PURE__ */ React.createElement(Ico, { n: "Delete02" })), "Discard draft"), uiStat === "saved" && /* @__PURE__ */ React.createElement("span", { style: { color: "#57C4A8", fontSize: 12 } }, "Saved \u2713")), uiNotes.some((n) => n.status !== "Deleted") && /* @__PURE__ */ React.createElement("div", { style: { marginTop: 14, display: "flex", flexDirection: "column", gap: 8 } }, [...uiNotes].filter((n) => n.status !== "Deleted").reverse().map((n) => /* @__PURE__ */ React.createElement("div", { key: n.id, className: "hg-trend-card hg-uinote", style: { display: "flex", gap: 10, alignItems: "flex-start" } }, /* @__PURE__ */ React.createElement("button", { className: "hg-uinote-del", title: "Delete note", "aria-label": "Delete note", onClick: () => delUi(n.id) }, /* @__PURE__ */ React.createElement(Ico, { n: "Cancel01", s: 14 })), /* @__PURE__ */ React.createElement("span", { className: "hg-card-status", style: { color: n.status === "Done" ? "#4ADE80" : "#F5B544", border: "1px solid currentColor", whiteSpace: "nowrap" } }, n.status), /* @__PURE__ */ React.createElement("div", { style: { flex: 1, minWidth: 0 } }, /* @__PURE__ */ React.createElement("div", { style: { whiteSpace: "pre-wrap", color: "#dce2eb", fontSize: 13 } }, n.text), /* @__PURE__ */ React.createElement("div", { className: "hg-trend-context" }, dhaka(n.ts)))))))));
