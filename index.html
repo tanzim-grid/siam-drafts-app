@@ -821,11 +821,24 @@ body.hg-dragging,body.hg-dragging *{cursor:grabbing!important;-webkit-user-selec
 [data-plan-day].plan-over{outline:2px solid #529af1;outline-offset:-2px;background:rgba(82,139,205,.14)}
 #root .hg-app .plan-day .hg-forlater-item[data-expanded=false]{flex:0 0 auto;width:100%;height:92px;padding:24px 10px 8px!important;border-radius:14px!important}
 .plan-day .hg-forlater-item[data-expanded=false] .saved-preview{-webkit-line-clamp:2;font-size:12px}
-#root .hg-app .plan-day .hg-forlater-item[data-expanded=true]{position:relative;z-index:30;flex:0 0 auto;width:320px;max-width:none}
-#root .hg-app .plan-day:is([data-col="4"],[data-col="5"],[data-col="6"]) .hg-forlater-item[data-expanded=true]{margin-left:calc(100% - 320px)!important}
+#root .hg-app .plan-day .hg-forlater-item[data-expanded=true]{position:relative;z-index:30;flex:0 0 auto;width:340px;max-width:none}
+#root .hg-app .plan-day:is([data-col="4"],[data-col="5"],[data-col="6"]) .hg-forlater-item[data-expanded=true]{margin-left:calc(100% - 340px)!important}
 .plan-date{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--g-label2,var(--label2))}
 .plan-date input{font:inherit;font-size:13px;color:var(--g-label,var(--label));background:var(--g-chip,var(--chip,#1a2029));border:1px solid var(--g-edge-soft,var(--edge-soft,#323a47));border-radius:8px;padding:4px 8px}
 .plan-date small{flex-basis:100%;font-size:11.5px}
+/* Nov 29 · expanded card: main text in its own inset glass box, one title, quieter planning section */
+#root .hg-app .hg-forlater-item[data-sg] .saved-details{gap:12px;margin-top:4px}
+#root .hg-app .hg-forlater-item[data-sg] .saved-details .hg-forlater-tag{display:none}
+#root .hg-app .hg-forlater-item[data-sg] .saved-details>.hg-forlater-meta{font-size:11.5px;letter-spacing:.01em}
+#root .hg-app .hg-forlater-item[data-sg] .saved-details>.hg-forlater-meta:empty{display:none}
+#root .hg-app .hg-forlater-item[data-sg] .saved-details>.hg-forlater-topic{font-size:12.5px;line-height:1.45;margin-top:-6px}
+#root .hg-app .hg-forlater-item[data-sg] .saved-details>.hg-forlater-text{display:block;margin:0;padding:14px 16px;border-radius:14px;border:1px solid var(--g-edge-soft,var(--edge-soft,#323a47));background:color-mix(in srgb,var(--g-chip,var(--chip,#1a2029)) 72%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 3px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);font-size:14.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#root .hg-app.hg-silver .hg-forlater-item[data-sg] .saved-details>.hg-forlater-text{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(240,243,247,.62));border-color:rgba(150,160,175,.38);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(140,150,165,.18),0 1px 3px rgba(40,50,70,.08)}
+#root .hg-app .hg-forlater-item[data-sg] .saved-details textarea{border-radius:14px;padding:12px 14px}
+#root .hg-app .hg-forlater-item[data-sg] .saved-plan{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--g-chip,var(--chip,#1a2029)) 30%,transparent);border:1px dashed color-mix(in srgb,var(--g-edge-soft,var(--edge-soft,#323a47)) 80%,transparent);font-size:12px;color:var(--g-label2,var(--label2))}
+#root .hg-app .hg-forlater-item[data-sg] .saved-plan .hg-forlater-dates{font-size:11.5px}
+#root .hg-app .hg-forlater-item[data-sg] .saved-plan:empty{display:none}
+#root .hg-app .hg-forlater-item[data-sg] .saved-details>.hg-forlater-actions{margin-top:2px}
 @media(prefers-reduced-motion:reduce){.floating-draft,.saved-floating,.hg-forlater-item{animation-duration:.01ms!important;transition-duration:.01ms!important}}`;
 const APPROVE_GLOW_CSS = "/* Approved glow, restored on top of the glass skin. The pulse lives on ::after because the skin\n   pins box-shadow with !important on the button itself (animations cannot override that). */\n#root .hg-app .hg-approve-button[aria-pressed=true]{--hg-glow:#4ADE80;position:relative!important;overflow:visible!important;opacity:1!important;background:color-mix(in srgb,var(--hg-glow) 18%,var(--g-chip))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--hg-glow) 55%,transparent)!important}#root .hg-app.hg-light .hg-approve-button[aria-pressed=true]{--hg-glow:#22c55e}#root .hg-app .hg-approve-button[aria-pressed=true]::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 10px var(--hg-glow),0 0 22px color-mix(in srgb,var(--hg-glow) 60%,transparent);animation:hgApproveGlow 2s ease-in-out infinite}@keyframes hgApproveGlow{0%,100%{box-shadow:0 0 8px var(--hg-glow)}50%{box-shadow:0 0 18px var(--hg-glow),0 0 28px color-mix(in srgb,var(--hg-glow) 40%,transparent)}}#root .hg-app.hg-light .hg-nw-label{color:color-mix(in srgb,var(--g-orange) 75%,#000)!important}@media(prefers-reduced-motion:reduce){#root .hg-app .hg-approve-button[aria-pressed=true]::after{animation:none}}";
 const BgPicker = ({ active, onPick }) => {
@@ -1308,11 +1321,13 @@ function ForLaterBox({ later, open, setOpen, fb, mark, applyEdit }) {
                 ),
                 editErr ? React.createElement("div", { className: "hg-card-edit-err", role: "alert" }, editErr) : null
               ) : React.createElement("div", { className: "hg-forlater-text" }, it.text),
-              React.createElement("div", { className: "hg-forlater-dates" }, "From " + fmtBoard(it.boardDate) + " board \u00b7 Saved " + fmtSaved(it.savedAt)),
-              React.createElement("label", { className: "plan-date" },
-                React.createElement("span", null, "Posting date"),
-                React.createElement("input", { type: "date", value: it.planDay || "", "aria-label": "Posting date for " + name, onChange: (e) => { const v = e.target.value; if (v) { const p = v.split("-").map(Number); setCalMonth({ y: p[0], m: p[1] - 1 }); } if (later.assignDay) later.assignDay(it.uid, v || ""); } }),
-                React.createElement("small", null, "Planning only \u2014 nothing is posted until you press Post on X.")
+              React.createElement("div", { className: "saved-plan" },
+                React.createElement("div", { className: "hg-forlater-dates" }, "From " + fmtBoard(it.boardDate) + " board \u00b7 Saved " + fmtSaved(it.savedAt)),
+                React.createElement("label", { className: "plan-date" },
+                  React.createElement("span", null, "Posting date"),
+                  React.createElement("input", { type: "date", value: it.planDay || "", "aria-label": "Posting date for " + name, onChange: (e) => { const v = e.target.value; if (v) { const p = v.split("-").map(Number); setCalMonth({ y: p[0], m: p[1] - 1 }); } if (later.assignDay) later.assignDay(it.uid, v || ""); } }),
+                  React.createElement("small", null, "Planning only \u2014 nothing is posted until you press Post on X.")
+                )
               ),
               React.createElement("div", { className: "hg-forlater-actions" },
                 React.createElement("button", { type: "button", className: "hg-gem-button hg-edit-button", "data-label": "Edit", "aria-label": "Edit", onClick: () => beginEdit(it) },
