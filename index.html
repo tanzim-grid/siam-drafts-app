@@ -364,7 +364,7 @@ const markN = (base, id, f, v) => {
   const e = { ...n[id] || { note: "" } };
   if (v) e[f] = true;
   else delete e[f];
-  if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !hasEdit(e)) delete n[id];
+  if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !e.quote && !hasEdit(e)) delete n[id];
   else n[id] = e;
   return n;
 };
@@ -1219,7 +1219,7 @@ function ForLaterBox({ later, open, setOpen, fb, mark, applyEdit }) {
     const e = { ...(bag[cardId] || {}) };
     if (value === undefined || value === false || value === null) delete e[field]; else e[field] = value;
     const n = { ...bag };
-    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !hasEdit(e) && !(e.note && String(e.note).trim())) delete n[cardId];
+    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !e.quote && !hasEdit(e) && !(e.note && String(e.note).trim())) delete n[cardId];
     else n[cardId] = e;
     writeBag(d, n);
     setExtraFb((m) => ({ ...m, [d]: n }));
@@ -1602,7 +1602,7 @@ function App() {
     if (String(draft).length > 4000) { setEditErr("Text is too long (max 4000)."); return; }
     const id = c.id, n = { ...fb }, e = { ...n[id] || { note: "" } };
     if (draft === c.text) delete e.edit; else e.edit = draft;
-    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !hasEdit(e)) delete n[id];
+    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !e.quote && !hasEdit(e)) delete n[id];
     else n[id] = e;
     commit(slotOf(id), draft === c.text ? "clear edit " + c.label : "edit " + c.label, n, hidden, done);
     cancelEdit();
@@ -1612,7 +1612,7 @@ function App() {
     for (const r of ROWS) { const c = cardsFor(r).find((x) => x.id === id); if (c) { orig = c.text; break; } }
     const n = { ...fb }, e = { ...(n[id] || { note: "" }) };
     if (orig != null && draft === orig) delete e.edit; else e.edit = draft;
-    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !hasEdit(e)) delete n[id];
+    if (!e.copied && !e.posted && !e.hidden && !e.gem && !e.approved && !e.needsWork && !e.quote && !hasEdit(e)) delete n[id];
     else n[id] = e;
     commit(slotOf(id), (orig != null && draft === orig ? "clear edit " : "edit ") + (label || id), n, hidden, done);
   };
@@ -1727,8 +1727,8 @@ function App() {
           const e = raw[k];
           if (k.startsWith("slot-")) {
             if (e && typeof e.stars === "number" && e.stars >= 1 && e.stars <= 5) m[k] = { stars: e.stars, note: e.note || "" };
-          } else if (e && (e.copied || e.posted || e.hidden || e.gem || e.approved || e.needsWork || hasEdit(e))) {
-            m[k] = { note: "", needsWork: e.needsWork, gem: e.gem, approved: e.approved, copied: e.copied, posted: e.posted, hidden: e.hidden, edit: e.edit };
+          } else if (e && (e.copied || e.posted || e.hidden || e.gem || e.approved || e.needsWork || e.quote || hasEdit(e))) {
+            m[k] = { note: "", needsWork: e.needsWork, gem: e.gem, approved: e.approved, copied: e.copied, posted: e.posted, hidden: e.hidden, edit: e.edit, quote: e.quote };
           }
         });
         setFb(m);
