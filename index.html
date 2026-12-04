@@ -2388,4 +2388,8 @@ BoardSync.ready.then(async()=>{
  const hrefFor=d=>{const u=new URL(location.href);u.searchParams.set('date',d);return u.pathname+u.search;};
  HgDayTabs.mount({dates:days,activeDate:window.MASUM_BATCH.DATE,hrefFor});
 }).catch(()=>{document.getElementById('root').textContent='Unable to load private batch. Reload to retry.';});
+</script><script>
+/* Public anon cloud client config: the same SB_API / SB_PUBLIC_KEY already published on the Hugeicons, Noman, and LinkedIn boards. Used by Drafts Hub extras for cloud sync. Not a service key or password. */
+const SB_API = "https://uayxhyruyapwkkekdefs.supabase.co/rest/v1/";
+const SB_PUBLIC_KEY = "sb_publishable_rflL8Bh4BPC6gGspOeUu9A_JyTaNYu-";
 </script><script id="hub-board-ext" src="https://tanzim-grid.github.io/drafts-hub/board-ext.js" async></script></body></html>
