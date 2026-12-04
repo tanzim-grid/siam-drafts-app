@@ -2388,4 +2388,4 @@ BoardSync.ready.then(async()=>{
  const hrefFor=d=>{const u=new URL(location.href);u.searchParams.set('date',d);return u.pathname+u.search;};
  HgDayTabs.mount({dates:days,activeDate:window.MASUM_BATCH.DATE,hrefFor});
 }).catch(()=>{document.getElementById('root').textContent='Unable to load private batch. Reload to retry.';});
-</script></body></html>
+</script><script id="hub-board-ext" src="https://tanzim-grid.github.io/drafts-hub/board-ext.js" async></script></body></html>
